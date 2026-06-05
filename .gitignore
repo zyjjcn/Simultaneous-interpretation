@@ -1,0 +1,16 @@
+# ===== 后端 Java/Spring 忽略规则 =====
+.idea/
+target/
+*.iml
+.mvn/
+mvnw
+mvnw.cmd
+
+# ===== 前端 Node/Vue/React 忽略规则 =====
+node_modules/
+dist/
+.env.local
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
