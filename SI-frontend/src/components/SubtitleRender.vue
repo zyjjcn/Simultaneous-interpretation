@@ -6,6 +6,10 @@
         <span class="original">{{ sub.original }}</span>
         <span class="translated">{{ sub.translated }}</span>
       </div>
+      <div v-if="intermediateText" class="subtitle-line intermediate">
+        <span class="original">{{ intermediateText }}</span>
+        <span class="translating">Translating...</span>
+      </div>
     </div>
   </div>
 </template>
@@ -21,12 +25,13 @@ export interface Subtitle {
 
 const props = defineProps<{
   subtitles: Subtitle[]
+  intermediateText?: string
 }>();
 
 const subtitleBox = ref<HTMLElement | null>(null);
 
 // Auto scroll to bottom
-watch(() => props.subtitles, async () => {
+watch(() => [props.subtitles, props.intermediateText], async () => {
   await nextTick();
   if (subtitleBox.value) {
     subtitleBox.value.scrollTop = subtitleBox.value.scrollHeight;
@@ -60,6 +65,9 @@ watch(() => props.subtitles, async () => {
   background-color: rgba(255, 255, 255, 0.1);
   border-radius: 6px;
 }
+.subtitle-line.intermediate {
+  opacity: 0.6;
+}
 .original {
   font-size: 0.9em;
   color: #aaa;
@@ -69,5 +77,11 @@ watch(() => props.subtitles, async () => {
   font-size: 1.2em;
   font-weight: bold;
   color: #4CAF50;
+}
+.translating {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #FFC107;
+  font-style: italic;
 }
 </style>

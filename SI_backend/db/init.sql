@@ -56,3 +56,7 @@ CREATE TABLE IF NOT EXISTS `correction_log` (
 
 -- Insert dummy user
 INSERT IGNORE INTO `user` (`username`, `password`) VALUES ('admin', 'admin123');
+
+-- Insert default translation task (referenced by AiService task_id=1)
+INSERT IGNORE INTO `translation_task` (`id`, `user_id`, `source_lang`, `target_lang`, `status`)
+VALUES (1, 1, 'en', 'zh', 0);

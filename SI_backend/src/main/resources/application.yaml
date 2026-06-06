@@ -1,8 +1,0 @@
-#spring:
-#  application:
-#    name: heima-ai
-#  ai:
-#    openai:
-#      base-url: https://dashscope.aliyuncs.com/compatible-mode
-#      api-key: ${OPENAI_API_KEY}
-#

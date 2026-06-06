@@ -4,15 +4,21 @@ import AudioCapture from './components/AudioCapture.vue'
 import SubtitleRender, { type Subtitle } from './components/SubtitleRender.vue'
 
 const subtitles = ref<Subtitle[]>([])
+const intermediateText = ref('')
 
 const handleTranslation = (data: any) => {
   if (data.isFinal) {
+    intermediateText.value = ''
     subtitles.value.push({
       id: Date.now().toString(),
       original: data.original,
       translated: data.translated
     })
   }
+}
+
+const handleIntermediate = (data: any) => {
+  intermediateText.value = data.original || ''
 }
 
 const handleCorrection = (data: any) => {
@@ -22,6 +28,10 @@ const handleCorrection = (data: any) => {
     subtitles.value[index].translated = data.newTranslated
   }
 }
+
+const handleError = (data: any) => {
+  console.error('Backend error:', data.message)
+}
 </script>
 
 <template>
@@ -29,8 +39,10 @@ const handleCorrection = (data: any) => {
     <AudioCapture 
       @translation="handleTranslation"
       @correction="handleCorrection"
+      @intermediate="handleIntermediate"
+      @error="handleError"
     />
-    <SubtitleRender :subtitles="subtitles" />
+    <SubtitleRender :subtitles="subtitles" :intermediate-text="intermediateText" />
   </main>
 </template>
 
