@@ -1,11 +1,4 @@
-好的，我来根据项目内容为你生成一份中英双语的 README 文档。
-
-```markdown e:\fullstackWorksation\SI\README.md
-# SI - Real-time Simultaneous Interpretation System
-
-<p align="center">
-  <b>实时同声传译系统</b> | Real-time Simultaneous Interpretation System
-</p>
+```
 
 ---
 
@@ -67,7 +60,7 @@ SI/
 └── README.md
 ```
 
-### 🚀 快速开始
+### 🚀 Quick Start 快速开始
 
 #### 环境要求
 
