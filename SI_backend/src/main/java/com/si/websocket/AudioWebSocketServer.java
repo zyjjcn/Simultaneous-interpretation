@@ -43,13 +43,30 @@ public class AudioWebSocketServer {
     @OnMessage
     public void onMessage(String message, Session session) {
         log.info("Received message: {}", message);
-        // Handle heartbeat or control messages
+
+        // Handle heartbeat
         if ("ping".equals(message)) {
             try {
                 session.getBasicRemote().sendText("pong");
             } catch (IOException e) {
                 log.error("Error sending pong", e);
             }
+            return;
+        }
+
+        // Handle control messages (JSON format)
+        try {
+            JSONObject json = JSON.parseObject(message);
+            String type = json.getString("type");
+
+            if ("tts_toggle".equals(type)) {
+                // 功能3: TTS 开关控制
+                boolean enabled = json.getBooleanValue("enabled");
+                aiService.setTtsEnabled(session.getId(), enabled);
+                log.info("TTS toggle for session {}: {}", session.getId(), enabled);
+            }
+        } catch (Exception e) {
+            log.warn("Failed to parse control message: {}", message, e);
         }
     }
 

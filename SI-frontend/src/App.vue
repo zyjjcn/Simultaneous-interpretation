@@ -1,36 +1,28 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import AudioCapture from './components/AudioCapture.vue'
-import SubtitleRender, { type Subtitle } from './components/SubtitleRender.vue'
+import SubtitleRender from './components/SubtitleRender.vue'
 
-const subtitles = ref<Subtitle[]>([])
-const intermediateText = ref('')
+const subtitleRef = ref<InstanceType<typeof SubtitleRender> | null>(null)
 
 const handleTranslation = (data: any) => {
-  if (data.isFinal) {
-    intermediateText.value = ''
-    subtitles.value.push({
-      id: Date.now().toString(),
-      original: data.original,
-      translated: data.translated
-    })
-  }
-}
-
-const handleIntermediate = (data: any) => {
-  intermediateText.value = data.original || ''
+  subtitleRef.value?.handleTranslation(data)
 }
 
 const handleCorrection = (data: any) => {
-  // Find the subtitle to correct and update it
-  const index = subtitles.value.findIndex(sub => sub.original === data.oldOriginal)
-  if (index !== -1) {
-    subtitles.value[index].translated = data.newTranslated
-  }
+  subtitleRef.value?.handleCorrection(data)
+}
+
+const handleIntermediate = (data: any) => {
+  subtitleRef.value?.handleIntermediate(data)
 }
 
 const handleError = (data: any) => {
   console.error('Backend error:', data.message)
+}
+
+const handleTts = (data: any) => {
+  console.log('TTS event:', data.text ? `playing: ${data.text.substring(0, 20)}...` : data)
 }
 </script>
 
@@ -41,8 +33,9 @@ const handleError = (data: any) => {
       @correction="handleCorrection"
       @intermediate="handleIntermediate"
       @error="handleError"
+      @tts="handleTts"
     />
-    <SubtitleRender :subtitles="subtitles" :intermediate-text="intermediateText" />
+    <SubtitleRender ref="subtitleRef" />
   </main>
 </template>
 
