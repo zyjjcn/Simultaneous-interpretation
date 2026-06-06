@@ -1,6 +1,4 @@
-```
 
----
 
 ## 🌐 中文说明
 
@@ -278,9 +276,7 @@ The frontend communicates with the backend via WebSocket (`/ws/audio`):
 }
 ```
 
-### 📄 License
 
-MIT License
 ```
 
 ---
