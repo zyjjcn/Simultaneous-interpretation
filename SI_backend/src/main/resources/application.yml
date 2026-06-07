@@ -1,27 +1,68 @@
 server:
   port: 8080
+  # 优雅关闭
+  shutdown: graceful
+  # 连接超时
+  tomcat:
+    connection-timeout: 30s
+    keep-alive-timeout: 60s
+    max-connections: 200
+    max-keep-alive-requests: 100
 
 spring:
   application:
     name: si-backend
+
+  # ===== 数据库连接池配置 (HikariCP) =====
   datasource:
-    url: jdbc:mysql://localhost:3306/si_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=UTC
+    url: jdbc:mysql://localhost:3306/si_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
     username: root
-    password: mysqll #your mysql password
+    password: mysqll
     driver-class-name: com.mysql.cj.jdbc.Driver
-    data:
-      redis:
-        host: localhost
-        port: 6379
-        password: mysqll #your redis password
+    hikari:
+      # 连接池大小
+      minimum-idle: 5
+      maximum-pool-size: 20
+      # 连接超时
+      connection-timeout: 10000
+      # 空闲超时
+      idle-timeout: 300000
+      # 连接最大生命周期
+      max-lifetime: 600000
+      # 连接测试
+      connection-test-query: SELECT 1
+      # 连接池名称
+      pool-name: SiHikariPool
+      # 自动提交
+      auto-commit: true
+      # 泄露检测
+      leak-detection-threshold: 30000
+
+  # ===== Redis 配置 =====
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: mysqll
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 4
+          max-wait: 3000ms
+
+  # ===== AI 配置 =====
   ai:
     openai:
-      api-key: ${OPENAI_API_KEY} #your api key
+      api-key: ${OPENAI_API_KEY}
       base-url: https://dashscope.aliyuncs.com/compatible-mode
       chat:
         options:
           model: qwen-plus
+          temperature: 0.3  # 翻译场景降低随机性
 
+# ===== MyBatis-Plus 配置 =====
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
   global-config:
@@ -29,3 +70,30 @@ mybatis-plus:
       id-type: auto
   configuration:
     map-underscore-to-camel-case: true
+    # SQL 日志（开发环境开启，生产环境关闭）
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+    # 缓存
+    cache-enabled: true
+    # 懒加载
+    lazy-loading-enabled: true
+
+# ===== 日志配置 =====
+logging:
+  level:
+    root: INFO
+    com.si: DEBUG
+    # WebSocket 框架日志
+    org.springframework.web.socket: INFO
+    # MyBatis SQL 日志
+    com.si.mapper: DEBUG
+    # AI SDK 日志
+    com.alibaba.dashscope: INFO
+    # 数据库连接池日志
+    com.zaxxer.hikari: INFO
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%-5level) %clr([%thread]){blue} %clr(%logger{36}){cyan} - %clr(%msg%n)"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
+  file:
+    name: logs/si-backend.log
+    max-size: 50MB
+    max-history: 30
