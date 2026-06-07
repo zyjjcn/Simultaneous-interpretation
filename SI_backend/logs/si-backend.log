@@ -1,0 +1,139 @@
+2026-06-07 19:41:10.744 INFO  [main] com.si.SiBackendApplication - Starting SiBackendApplication using Java 17.0.13 with PID 15420 (E:\fullstackWorksation\SI\SI_backend\target\classes started by Administrat in E:\fullstackWorksation\SI\SI_backend)
+2026-06-07 19:41:10.744 DEBUG [main] com.si.SiBackendApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-06-07 19:41:10.745 INFO  [main] com.si.SiBackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-07 19:41:11.637 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-07 19:41:11.640 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-07 19:41:11.662 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 7 ms. Found 0 Redis repository interfaces.
+2026-06-07 19:41:12.191 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-07 19:41:12.192 INFO  [main] o.a.c.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+2026-06-07 19:41:12.204 INFO  [main] o.a.c.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+2026-06-07 19:41:12.212 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-07 19:41:12.212 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-07 19:41:12.267 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-07 19:41:12.267 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1323 ms
+2026-06-07 19:41:13.574 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-07 19:41:13.584 INFO  [main] com.si.SiBackendApplication - Started SiBackendApplication in 3.344 seconds (process running for 4.029)
+2026-06-07 19:42:53.793 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-07 19:42:53.793 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-07 19:42:53.794 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-07 19:42:53.823 INFO  [http-nio-8080-exec-1] c.si.websocket.AudioWebSocketServer - New WebSocket connection: 0 (total: 1)
+2026-06-07 19:42:53.843 DEBUG [http-nio-8080-exec-1] c.si.websocket.AudioWebSocketServer - Received message from session 0: {"type":"tts_toggle","enabled":false}
+2026-06-07 19:42:53.918 INFO  [asr-worker] c.a.d.a.asr.recognition.Recognition - Recognition started
+2026-06-07 19:42:54.018 INFO  [http-nio-8080-exec-1] com.si.service.AiService - TTS disabled for session: 0
+2026-06-07 19:42:54.018 INFO  [http-nio-8080-exec-1] c.si.websocket.AudioWebSocketServer - TTS toggle for session 0: false
+2026-06-07 19:42:55.538 INFO  [OkHttp https://dashscope.aliyuncs.com/...] com.si.service.AiService - ASR Session complete: 0
+2026-06-07 19:42:55.539 INFO  [http-nio-8080-exec-7] c.si.websocket.AudioWebSocketServer - WebSocket connection closed: 0 (total: 0)
+2026-06-07 19:43:08.454 INFO  [http-nio-8080-exec-4] c.si.websocket.AudioWebSocketServer - New WebSocket connection: 1 (total: 1)
+2026-06-07 19:43:08.455 INFO  [asr-worker] c.a.d.a.asr.recognition.Recognition - Recognition started
+2026-06-07 19:43:08.455 DEBUG [http-nio-8080-exec-10] c.si.websocket.AudioWebSocketServer - Received message from session 1: {"type":"tts_toggle","enabled":false}
+2026-06-07 19:43:08.455 INFO  [http-nio-8080-exec-10] com.si.service.AiService - TTS disabled for session: 1
+2026-06-07 19:43:08.455 INFO  [http-nio-8080-exec-10] c.si.websocket.AudioWebSocketServer - TTS toggle for session 1: false
+2026-06-07 19:43:19.571 INFO  [OkHttp https://dashscope.aliyuncs.com/...] com.zaxxer.hikari.HikariDataSource - SiHikariPool - Starting...
+2026-06-07 19:43:19.738 INFO  [OkHttp https://dashscope.aliyuncs.com/...] com.zaxxer.hikari.pool.HikariPool - SiHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@1c99da
+2026-06-07 19:43:19.739 INFO  [OkHttp https://dashscope.aliyuncs.com/...] com.zaxxer.hikari.HikariDataSource - SiHikariPool - Start completed.
+2026-06-07 19:43:19.746 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - ==>  Preparing: INSERT INTO translation_record ( task_id, original_text, translated_text, start_time, end_time, created_at ) VALUES ( ?, ?, ?, ?, ?, ? )
+2026-06-07 19:43:19.765 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - ==> Parameters: 1(Long), Seen as unprofitable. (String), (String), 1780832599516(Long), 1780832599516(Long), 2026-06-07T19:43:19.516899600(LocalDateTime)
+2026-06-07 19:43:19.772 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - <==    Updates: 1
+2026-06-07 19:43:20.892 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - ==>  Preparing: SELECT id,task_id,original_text,translated_text,start_time,end_time,created_at FROM translation_record WHERE id=?
+2026-06-07 19:43:20.892 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - ==> Parameters: 103(Long)
+2026-06-07 19:43:20.907 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - <==      Total: 1
+2026-06-07 19:43:20.917 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - ==>  Preparing: UPDATE translation_record SET task_id=?, original_text=?, translated_text=?, start_time=?, end_time=?, created_at=? WHERE id=?
+2026-06-07 19:43:20.918 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - ==> Parameters: 1(Long), Seen as unprofitable. (String), 被视为无利可图。(String), 1780832599516(Long), 1780832600909(Long), 2026-06-07T19:43:20(LocalDateTime), 103(Long)
+2026-06-07 19:43:20.921 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - <==    Updates: 1
+2026-06-07 19:43:45.237 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - ==>  Preparing: INSERT INTO translation_record ( task_id, original_text, translated_text, start_time, end_time, created_at ) VALUES ( ?, ?, ?, ?, ?, ? )
+2026-06-07 19:43:45.238 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - ==> Parameters: 1(Long), In the nineties, the government made a push to open up the mortgage market to help families who have historically been excluded from home ownership. Black home ownership started ticking up. It looked like the wealth gap might start closing at long last. So you've got people who are hungry for these loans, but what they want is the regular loans that everyone else got from 1934 until 1980. Instead, African. (String), (String), 1780832625236(Long), 1780832625236(Long), 2026-06-07T19:43:45.236355200(LocalDateTime)
+2026-06-07 19:43:45.240 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - <==    Updates: 1
+2026-06-07 19:43:47.591 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - ==>  Preparing: SELECT id,task_id,original_text,translated_text,start_time,end_time,created_at FROM translation_record WHERE id=?
+2026-06-07 19:43:47.592 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - ==> Parameters: 104(Long)
+2026-06-07 19:43:47.593 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - <==      Total: 1
+2026-06-07 19:43:47.594 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - ==>  Preparing: UPDATE translation_record SET task_id=?, original_text=?, translated_text=?, start_time=?, end_time=?, created_at=? WHERE id=?
+2026-06-07 19:43:47.595 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - ==> Parameters: 1(Long), In the nineties, the government made a push to open up the mortgage market to help families who have historically been excluded from home ownership. Black home ownership started ticking up. It looked like the wealth gap might start closing at long last. So you've got people who are hungry for these loans, but what they want is the regular loans that everyone else got from 1934 until 1980. Instead, African. (String), 20世纪90年代，政府大力推动抵押贷款市场开放，以帮助那些历史上被排除在住房拥有权之外的家庭。黑人购房率开始逐步上升，财富差距似乎终于有望长期缩小。因此，当时有许多人迫切希望获得这类贷款，但他们真正想要的，是1934年至1980年间其他所有人普遍获得的那种常规贷款。然而，非裔美国人……(String), 1780832625236(Long), 1780832627593(Long), 2026-06-07T19:43:45(LocalDateTime), 104(Long)
+2026-06-07 19:43:47.599 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - <==    Updates: 1
+2026-06-07 19:44:01.813 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - ==>  Preparing: INSERT INTO translation_record ( task_id, original_text, translated_text, start_time, end_time, created_at ) VALUES ( ?, ?, ?, ?, ?, ? )
+2026-06-07 19:44:01.814 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - ==> Parameters: 1(Long), Americans were twice as likely as White Americans to get subprime loans, a loan that starts out cheap and gets much more expensive for borrowers with lower credit. But one in five black borrowers with good credit. (String), (String), 1780832641811(Long), 1780832641811(Long), 2026-06-07T19:44:01.811282500(LocalDateTime)
+2026-06-07 19:44:01.818 DEBUG [OkHttp https://dashscope.aliyuncs.com/...] c.s.m.TranslationRecordMapper.insert - <==    Updates: 1
+2026-06-07 19:44:03.319 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - ==>  Preparing: SELECT id,task_id,original_text,translated_text,start_time,end_time,created_at FROM translation_record WHERE id=?
+2026-06-07 19:44:03.320 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - ==> Parameters: 105(Long)
+2026-06-07 19:44:03.322 DEBUG [HttpClient-1-Worker-0] c.s.m.T.selectById - <==      Total: 1
+2026-06-07 19:44:03.323 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - ==>  Preparing: UPDATE translation_record SET task_id=?, original_text=?, translated_text=?, start_time=?, end_time=?, created_at=? WHERE id=?
+2026-06-07 19:44:03.323 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - ==> Parameters: 1(Long), Americans were twice as likely as White Americans to get subprime loans, a loan that starts out cheap and gets much more expensive for borrowers with lower credit. But one in five black borrowers with good credit. (String), 非裔美国人获得次级贷款的可能性是白人美国人的两倍。次级贷款初期利率较低，但对信用等级较低的借款人而言，后期费用会大幅上升。然而，五分之一信用良好的非裔借款人仍获得了此类贷款。(String), 1780832641811(Long), 1780832643322(Long), 2026-06-07T19:44:02(LocalDateTime), 105(Long)
+2026-06-07 19:44:03.327 DEBUG [HttpClient-1-Worker-0] c.s.m.T.updateById - <==    Updates: 1
+2026-06-07 19:44:06.912 INFO  [OkHttp https://dashscope.aliyuncs.com/...] com.si.service.AiService - ASR Session complete: 1
+2026-06-07 19:44:06.912 INFO  [http-nio-8080-exec-8] c.si.websocket.AudioWebSocketServer - WebSocket connection closed: 1 (total: 0)
+2026-06-07 19:44:22.860 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-07 19:44:22.874 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-06-07 19:44:22.892 INFO  [SpringApplicationShutdownHook] com.si.service.AiService - Shutting down executor services...
+2026-06-07 19:44:22.893 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - SiHikariPool - Shutdown initiated...
+2026-06-07 19:44:22.901 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - SiHikariPool - Shutdown completed.
+2026-06-07 19:45:31.128 INFO  [main] com.si.SiBackendApplication - Starting SiBackendApplication using Java 17.0.13 with PID 26332 (E:\fullstackWorksation\SI\SI_backend\target\classes started by Administrat in E:\fullstackWorksation\SI\SI_backend)
+2026-06-07 19:45:31.130 DEBUG [main] com.si.SiBackendApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-06-07 19:45:31.131 INFO  [main] com.si.SiBackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-07 19:45:31.880 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-07 19:45:31.888 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-07 19:45:31.907 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 Redis repository interfaces.
+2026-06-07 19:45:32.411 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-07 19:45:32.413 INFO  [main] o.a.c.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+2026-06-07 19:45:32.417 INFO  [main] o.a.c.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+2026-06-07 19:45:32.424 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-07 19:45:32.424 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-07 19:45:32.491 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-07 19:45:32.492 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1194 ms
+2026-06-07 19:45:33.644 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-07 19:45:33.653 INFO  [main] com.si.SiBackendApplication - Started SiBackendApplication in 2.903 seconds (process running for 3.506)
+2026-06-07 19:45:39.967 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-07 19:45:39.981 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-06-07 19:45:40.000 INFO  [SpringApplicationShutdownHook] com.si.service.AiService - Shutting down executor services...
+2026-06-07 19:56:12.656 INFO  [main] com.si.SiBackendApplication - Starting SiBackendApplication using Java 17.0.13 with PID 19896 (E:\fullstackWorksation\SI\SI_backend\target\classes started by Administrat in E:\fullstackWorksation\SI\SI_backend)
+2026-06-07 19:56:12.658 DEBUG [main] com.si.SiBackendApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-06-07 19:56:12.661 INFO  [main] com.si.SiBackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-07 19:56:13.515 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-07 19:56:13.518 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-07 19:56:13.536 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-06-07 19:56:14.057 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-07 19:56:14.059 INFO  [main] o.a.c.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+2026-06-07 19:56:14.063 INFO  [main] o.a.c.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+2026-06-07 19:56:14.074 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-07 19:56:14.074 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-07 19:56:14.139 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-07 19:56:14.140 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1213 ms
+2026-06-07 19:56:15.333 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-07 19:56:15.342 INFO  [main] com.si.SiBackendApplication - Started SiBackendApplication in 3.077 seconds (process running for 3.633)
+2026-06-07 19:56:31.530 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-07 19:56:31.539 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-06-07 19:56:31.550 INFO  [SpringApplicationShutdownHook] com.si.service.AiService - Shutting down executor services...
+2026-06-07 20:11:46.905 INFO  [main] com.si.SiBackendApplication - Starting SiBackendApplication using Java 17.0.13 with PID 29036 (E:\fullstackWorksation\SI\SI_backend\target\classes started by Administrat in E:\fullstackWorksation\SI\SI_backend)
+2026-06-07 20:11:46.906 DEBUG [main] com.si.SiBackendApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-06-07 20:11:46.907 INFO  [main] com.si.SiBackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-07 20:11:47.684 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-07 20:11:47.686 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-07 20:11:47.706 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 Redis repository interfaces.
+2026-06-07 20:11:48.176 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-07 20:11:48.178 INFO  [main] o.a.c.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+2026-06-07 20:11:48.182 INFO  [main] o.a.c.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+2026-06-07 20:11:48.189 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-07 20:11:48.189 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-07 20:11:48.248 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-07 20:11:48.248 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1124 ms
+2026-06-07 20:11:49.470 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-07 20:11:49.482 INFO  [main] com.si.SiBackendApplication - Started SiBackendApplication in 2.983 seconds (process running for 3.596)
+2026-06-07 20:11:51.784 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-07 20:11:51.795 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-06-07 20:11:51.815 INFO  [SpringApplicationShutdownHook] com.si.service.AiService - Shutting down executor services...
+2026-06-07 20:12:42.098 INFO  [main] com.si.SiBackendApplication - Starting SiBackendApplication using Java 17.0.13 with PID 14008 (E:\fullstackWorksation\SI\SI_backend\target\classes started by Administrat in E:\fullstackWorksation\SI\SI_backend)
+2026-06-07 20:12:42.099 DEBUG [main] com.si.SiBackendApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-06-07 20:12:42.100 INFO  [main] com.si.SiBackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-07 20:12:42.824 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-07 20:12:42.827 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-07 20:12:42.844 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 Redis repository interfaces.
+2026-06-07 20:12:43.292 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-07 20:12:43.294 INFO  [main] o.a.c.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+2026-06-07 20:12:43.297 INFO  [main] o.a.c.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+2026-06-07 20:12:43.304 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-07 20:12:43.304 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-07 20:12:43.365 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-07 20:12:43.366 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1079 ms
+2026-06-07 20:12:44.655 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-07 20:12:44.668 INFO  [main] com.si.SiBackendApplication - Started SiBackendApplication in 3.021 seconds (process running for 3.561)
+2026-06-07 20:12:52.146 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-07 20:12:52.156 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-06-07 20:12:52.168 INFO  [SpringApplicationShutdownHook] com.si.service.AiService - Shutting down executor services...
